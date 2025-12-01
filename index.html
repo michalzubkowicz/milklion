@@ -13,6 +13,15 @@
         </h1>
 
         <form id="calculator-form" class="bg-white rounded-lg shadow-md p-4 mb-6">
+            <div class="flex justify-end mb-2">
+                <button
+                    type="button"
+                    id="clearFormBtn"
+                    class="text-xs text-gray-500 hover:text-gray-700 underline"
+                >
+                    wyczyść formularz
+                </button>
+            </div>
             <div class="mb-4">
                 <label for="feedPortion" class="block text-sm font-medium text-gray-700 mb-1">
                     Docelowa porcja mleka (ml)
@@ -49,7 +58,7 @@
                     class="w-full px-3 py-3 text-lg border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                     inputmode="numeric"
                 >
-                <p id="pumpedSuccess" class="text-xs text-green-600 mt-1 hidden">
+                <p id="pumpedSuccess" class="text-xs text-green-600 mt-1 invisible">
                     Suuuper robota!!! 💪
                 </p>
                 <p id="pumpedError" class="text-xs text-red-500 mt-1 hidden">
@@ -74,6 +83,12 @@
             </p>
             <p class="text-center text-xs text-gray-500 mt-2">
                 Dokładnie: <span id="resultPowder">0</span> g proszku
+            </p>
+        </div>
+
+        <div id="resultNoFormula" class="hidden bg-green-50 border-2 border-green-400 rounded-lg p-4 mb-6">
+            <p class="text-center text-2xl font-bold text-green-800">
+                Super! Nie trzeba robić mleka!
             </p>
         </div>
 

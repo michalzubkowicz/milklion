@@ -104,18 +104,42 @@ function setupEventListeners() {
     const form = document.getElementById('calculator-form');
     const feedPortionInput = document.getElementById('feedPortion');
     const pumpedMlInput = document.getElementById('pumpedMl');
+    const clearFormBtn = document.getElementById('clearFormBtn');
 
     feedPortionInput.addEventListener('input', function() {
         validateFeedPortionField();
         validatePumpedMlField();
     });
 
+    clearFormBtn.addEventListener('click', clearForm);
+
     pumpedMlInput.addEventListener('input', function() {
         validatePumpedMlField();
         updatePumpedSuccessMessage();
     });
 
+    feedPortionInput.addEventListener('focus', clearZeroOnFocus);
+    pumpedMlInput.addEventListener('focus', clearZeroOnFocus);
+
     form.addEventListener('submit', handleSubmit);
+}
+
+function clearZeroOnFocus(event) {
+    if (event.target.value === '0') {
+        event.target.value = '';
+    }
+}
+
+function clearForm() {
+    document.getElementById('feedPortion').value = '';
+    document.getElementById('pumpedMl').value = '0';
+    document.getElementById('result').classList.add('hidden');
+    document.getElementById('resultNoFormula').classList.add('hidden');
+    document.getElementById('feedPortionError').classList.add('hidden');
+    document.getElementById('pumpedError').classList.add('hidden');
+    document.getElementById('pumpedSuccess').classList.add('invisible');
+    document.getElementById('feedPortion').classList.remove('border-red-500');
+    document.getElementById('pumpedMl').classList.remove('border-red-500');
 }
 
 function validateFeedPortionField() {
@@ -158,9 +182,9 @@ function updatePumpedSuccessMessage() {
     const value = parseInt(input.value, 10);
 
     if (value > 0) {
-        success.classList.remove('hidden');
+        success.classList.remove('invisible');
     } else {
-        success.classList.add('hidden');
+        success.classList.add('invisible');
     }
 }
 
@@ -185,12 +209,21 @@ function handleSubmit(event) {
 }
 
 function displayResult(result) {
-    document.getElementById('resultBebico').textContent = result.bebicoPortion;
-    document.getElementById('resultWater').textContent = result.waterMl;
-    document.getElementById('resultSpoons').textContent = result.spoonsFormatted;
-    document.getElementById('resultPowder').textContent = result.powderGrams;
-
     const resultDiv = document.getElementById('result');
-    resultDiv.classList.remove('hidden');
-    resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    const resultNoFormula = document.getElementById('resultNoFormula');
+
+    if (result.bebicoPortion === 0) {
+        resultDiv.classList.add('hidden');
+        resultNoFormula.classList.remove('hidden');
+        resultNoFormula.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    } else {
+        document.getElementById('resultBebico').textContent = result.bebicoPortion;
+        document.getElementById('resultWater').textContent = result.waterMl;
+        document.getElementById('resultSpoons').textContent = result.spoonsFormatted;
+        document.getElementById('resultPowder').textContent = result.powderGrams;
+
+        resultNoFormula.classList.add('hidden');
+        resultDiv.classList.remove('hidden');
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 }
