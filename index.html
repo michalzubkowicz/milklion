@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator mleka Bebico</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-b from-blue-50 to-white min-h-screen">
+    <div class="max-w-md mx-auto px-4 py-6">
+        <h1 class="text-xl font-bold text-center text-blue-800 mb-6">
+            Przygotuj mleko dla Lwa – oblicz proporcje
+        </h1>
+
+        <form id="calculator-form" class="bg-white rounded-lg shadow-md p-4 mb-6">
+            <div class="mb-4">
+                <label for="feedPortion" class="block text-sm font-medium text-gray-700 mb-1">
+                    Docelowa porcja mleka (ml)
+                </label>
+                <input
+                    type="number"
+                    id="feedPortion"
+                    name="feedPortion"
+                    min="1"
+                    max="200"
+                    required
+                    class="w-full px-3 py-3 text-lg border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    inputmode="numeric"
+                >
+                <p class="text-xs text-gray-500 mt-1">
+                    tyle Lew powinien dostać łącznie mleka podczas sesji karmienia
+                </p>
+                <p id="feedPortionError" class="text-xs text-red-500 mt-1 hidden">
+                    Wartość musi być między 1 a 200 ml
+                </p>
+            </div>
+
+            <div class="mb-4">
+                <label for="pumpedMl" class="block text-sm font-medium text-gray-700 mb-1">
+                    Odciągnięte mleko (ml)
+                </label>
+                <input
+                    type="number"
+                    id="pumpedMl"
+                    name="pumpedMl"
+                    min="0"
+                    value="0"
+                    required
+                    class="w-full px-3 py-3 text-lg border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    inputmode="numeric"
+                >
+                <p id="pumpedSuccess" class="text-xs text-green-600 mt-1 hidden">
+                    Suuuper robota!!! 💪
+                </p>
+                <p id="pumpedError" class="text-xs text-red-500 mt-1 hidden">
+                    Wartość nie może być większa niż docelowa porcja
+                </p>
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-medium text-lg hover:bg-blue-700 active:bg-blue-800 transition-colors"
+            >
+                Oblicz
+            </button>
+        </form>
+
+        <div id="result" class="hidden bg-yellow-50 border-2 border-yellow-400 rounded-lg p-4 mb-6">
+            <p class="text-center text-lg font-bold text-yellow-800 mb-2">
+                Lew zamawia <span id="resultBebico" class="text-2xl">0</span> ml mleka Bebico
+            </p>
+            <p class="text-center text-2xl font-bold text-yellow-900">
+                <span id="resultWater">0</span> ml WODY + <span id="resultSpoons">0</span> ŁYŻECZKI
+            </p>
+            <p class="text-center text-xs text-gray-500 mt-2">
+                Dokładnie: <span id="resultPowder">0</span> g proszku
+            </p>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-4">
+            <h2 class="text-sm font-semibold text-gray-700 mb-3">Historia karmienia</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                    <thead>
+                        <tr class="border-b">
+                            <th class="text-left py-2 px-1">Data</th>
+                            <th class="text-right py-2 px-1">Docelowa porcja</th>
+                            <th class="text-right py-2 px-1">Bebico</th>
+                            <th class="text-right py-2 px-1">Odciągnięte</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr>
+                            <td colspan="4" class="text-center text-gray-400 py-4">
+                                Brak historii
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="calculator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
